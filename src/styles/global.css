@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@theme {
+  --color-ivory: #FAF7F2; --color-champagne: #F3ECE1; --color-espresso: #2C221E;
+  --color-cocoa: #6A5B53; --color-hairline: #E5DDD0; --color-gold: #B08D57;
+  --color-gold-dark: #8E6E3E; --color-gold-soft: #F5EFE4; --color-gold-light: #DFC9A6;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --shadow-boutique: 0 12px 32px -18px rgba(44,34,30,.14);
+  --shadow-soft: 0 5px 16px -10px rgba(44,34,30,.12);
+  --shadow-float: 0 10px 28px -14px rgba(44,34,30,.3);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #2C221E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  position: relative;
+}
+
+body > *, main, main > * { min-width: 0; max-width: 100%; }
+main { width: 100%; }
+:where(.grid, .flex) > * { min-width: 0; }
+main .max-w-7xl { width: 100%; min-width: 0; }
+
+:where(a[href], button:not(:disabled), summary) { cursor: pointer; }
+:where(button:disabled) { cursor: not-allowed; }
+:where(a[href], button, summary, [tabindex]):focus-visible:not(:root) {
+  outline: 2px solid #2C221E;
+  outline-offset: 3px;
+}
+
+/* Darker ink keeps the brand gold readable on pale surfaces. */
+.text-gold-dark { color: #75552F; }
+
+/* Subtle Luxury Editorial Paper Grain Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0.028;
+  background-image: radial-gradient(#2C221E 0.65px, transparent 0.65px);
+  background-size: 16px 16px;
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Editorial Arch Portrait Frame */
+.arch-frame {
+  border-radius: 260px 260px 28px 28px;
+}
+
+/* Luxury Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(229, 221, 208, 0.95);
+  box-shadow: 0 5px 16px -10px rgba(44, 34, 30, 0.18);
+}
+
+/* Luxury Gold Sheen Sweep Button */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-luxury:hover {
+  filter: brightness(1.04);
+}
+.btn-luxury:hover::after {
+  left: 145%;
+}
+
+/* Premium Card Hover Lift */
+.luxury-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.luxury-card:hover {
+  box-shadow: 0 10px 24px -16px rgba(44, 34, 30, 0.2);
+}
+.luxury-card .card-img {
+  transition: transform 0.35s ease;
+}
+.luxury-card:hover .card-img {
+  transform: scale(1.025);
+}
+
+/* Active navigation state */
+.nav-link {
+  color: #6A5B53;
+}
+.nav-link:hover {
+  color: #231B16;
+  background-color: #F3ECE2;
+}
+.nav-link.is-active {
+  color: #231B16;
+  background-color: #F3ECE2;
+  font-weight: 600;
+}
+.mobile-nav-link {
+  color: #231B16;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+  background-color: #F3ECE2;
+  color: #75552F;
+}
+
+/* Infinite Editorial Luxury Marquee */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 48s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stagger-1 { transition-delay: 50ms; }
+.stagger-2 { transition-delay: 100ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-up { opacity: 1; transform: none; }
+  .marquee-track { animation: none !important; }
+}

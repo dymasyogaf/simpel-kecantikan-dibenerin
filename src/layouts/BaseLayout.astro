@@ -1,0 +1,356 @@
+---
+import '../styles/global.css';
+import { CLINIC_CONFIG, NAV_LINKS, formatOpeningHoursSchema, formatTimeDot } from '../data/clinicConfig';
+import DemoTopBar from '../components/DemoTopBar.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  includeSchema?: boolean;
+}
+
+const {
+  title = CLINIC_CONFIG.ogTitle,
+  description = CLINIC_CONFIG.ogDescription,
+  noindex = false,
+  includeSchema = false,
+} = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, CLINIC_CONFIG.siteUrl).href;
+const shouldNoIndex = CLINIC_CONFIG.isDemoMode || noindex;
+const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+const clinicSchemaJson = includeSchema
+  ? safeJson({
+      '@context': 'https://schema.org',
+      '@type': 'MedicalClinic',
+      name: CLINIC_CONFIG.brandName,
+      url: CLINIC_CONFIG.siteUrl,
+      image: CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath,
+      telephone: CLINIC_CONFIG.clinicPhoneDisplay,
+      openingHours: formatOpeningHoursSchema(),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: CLINIC_CONFIG.address,
+        addressLocality: CLINIC_CONFIG.cityLabel,
+        addressCountry: 'ID',
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: CLINIC_CONFIG.googleRating,
+        reviewCount: CLINIC_CONFIG.googleReviewCount.replace(/[^0-9]/g, '') || '100',
+      },
+    })
+  : null;
+
+const runtimeConfigJson = safeJson({
+  hoursRule: CLINIC_CONFIG.hoursRule,
+  timezone: CLINIC_CONFIG.timezone,
+  timezoneLabel: CLINIC_CONFIG.timezoneLabel,
+  openTimeLabel: formatTimeDot(CLINIC_CONFIG.hoursRule.openHour, CLINIC_CONFIG.hoursRule.openMinute),
+  sectionIds: NAV_LINKS.map((l) => l.id),
+});
+---
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={shouldNoIndex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={pageUrl} />
+    {!CLINIC_CONFIG.isDemoMode && <link rel="sitemap" href="/sitemap.xml" />}
+    <meta property="og:site_name" content={CLINIC_CONFIG.brandName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href={CLINIC_CONFIG.logoPath} />
+    {clinicSchemaJson && <script type="application/ld+json" set:html={clinicSchemaJson}></script>}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="antialiased selection:bg-gold/20 selection:text-espresso flex flex-col min-h-screen">
+    {CLINIC_CONFIG.isDemoMode && <DemoTopBar />}
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFab />
+
+    <script is:inline define:vars={{ runtimeConfigJson }}>
+      (function () {
+        var cfg = {};
+        try {
+          cfg = JSON.parse(runtimeConfigJson);
+        } catch (e) {}
+
+        // 1. Safe image fallback (delegated so cloned slides are covered too)
+        document.addEventListener('error', function (e) {
+          var img = e.target;
+          if (img && img.tagName === 'IMG') {
+            var fb = img.getAttribute('data-fallback');
+            if (fb && img.getAttribute('src') !== fb) {
+              img.removeAttribute('data-fallback');
+              img.setAttribute('src', fb);
+            }
+          }
+        }, true);
+
+        // 2. Real-time clinic open/closed status
+        try {
+          var rule = cfg.hoursRule;
+          var dot = document.getElementById('hero-status-dot');
+          var label = document.getElementById('hero-status-label');
+          if (dot && label && rule) {
+            var parts = new Intl.DateTimeFormat('en-GB', {
+              timeZone: cfg.timezone || 'Asia/Jakarta',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false,
+            }).formatToParts(new Date());
+            var h = Number((parts.find(function (p) { return p.type === 'hour'; }) || {}).value || 0) % 24;
+            var m = Number((parts.find(function (p) { return p.type === 'minute'; }) || {}).value || 0);
+            var nowMins = h * 60 + m;
+            var openMins = rule.openHour * 60 + rule.openMinute;
+            var closeMins = rule.closeHour * 60 + rule.closeMinute;
+            var isOpen = nowMins >= openMins && nowMins < closeMins;
+            if (isOpen) {
+              label.textContent = 'Sedang Buka Sekarang';
+              dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 mt-1 shrink-0 ring-4 ring-emerald-600/15';
+            } else {
+              label.textContent = 'Tutup • Buka ' + (cfg.openTimeLabel || '09.30') + ' ' + (cfg.timezoneLabel || 'WIB');
+              dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-600 mt-1 shrink-0 ring-4 ring-amber-600/15';
+            }
+          }
+        } catch (e) {}
+
+        // 3. Mobile navigation drawer
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        var hamburger = document.getElementById('hamburger-icon');
+        var closeIcon = document.getElementById('close-icon');
+
+        function setMenuOpen(open) {
+          if (!drawer || !menuBtn) return;
+          drawer.classList.toggle('hidden', !open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.setAttribute('aria-label', open ? 'Tutup Menu Navigasi' : 'Buka Menu Navigasi');
+          if (hamburger) hamburger.classList.toggle('hidden', open);
+          if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+        }
+
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            setMenuOpen(drawer.classList.contains('hidden'));
+          });
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
+            });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+              setMenuOpen(false);
+            }
+          });
+        }
+
+        // 4. Scroll reveal observer
+        var revealEls = document.querySelectorAll('.reveal-up');
+        if ('IntersectionObserver' in window && revealEls.length) {
+          var revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+          revealEls.forEach(function (el) {
+            if (!el.classList.contains('is-visible')) revealObserver.observe(el);
+          });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        // 5. Active section nav highlight on scroll
+        var sectionIds = Array.isArray(cfg.sectionIds) ? cfg.sectionIds : [];
+        var sections = sectionIds
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        function setActiveNav(id) {
+          document.querySelectorAll('[data-nav-target]').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-nav-target') === id);
+          });
+          document.querySelectorAll('[data-mobile-nav-target]').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-mobile-nav-target') === id);
+          });
+        }
+
+        if (sections.length) {
+          setActiveNav(sections[0].id);
+          if ('IntersectionObserver' in window) {
+            var navObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  setActiveNav(entry.target.id);
+                }
+              });
+            }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+            sections.forEach(function (sec) { navObserver.observe(sec); });
+          }
+        }
+
+        // 6. Google Reviews Carousel (seamless infinite loop across all 5 reviews)
+        var viewport = document.getElementById('review-viewport');
+        var track = document.getElementById('review-track');
+        var prevBtn = document.getElementById('review-prev-btn');
+        var nextBtn = document.getElementById('review-next-btn');
+        var dotButtons = Array.prototype.slice.call(document.querySelectorAll('[data-review-dot]'));
+
+        if (viewport && track) {
+          var realSlides = Array.prototype.slice.call(track.querySelectorAll('.review-slide'));
+          var totalReal = realSlides.length;
+          if (totalReal > 1) {
+          var cloneCount = Math.min(3, totalReal);
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var trackTransition = 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+
+          // Prepend clones of the last slides and append clones of the first slides
+          for (var i = totalReal - cloneCount; i < totalReal; i++) {
+            var pre = realSlides[i].cloneNode(true);
+            pre.setAttribute('aria-hidden', 'true');
+            pre.setAttribute('data-clone', 'true');
+            track.insertBefore(pre, track.firstChild);
+          }
+          for (var j = 0; j < cloneCount; j++) {
+            var post = realSlides[j].cloneNode(true);
+            post.setAttribute('aria-hidden', 'true');
+            post.setAttribute('data-clone', 'true');
+            track.appendChild(post);
+          }
+
+          var currentReal = 0;
+          var currentTrackIdx = cloneCount;
+          var snapTimer = null;
+
+          function getVisibleCount() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+          }
+
+          function applyTransform(idx, animate) {
+            var pct = (100 / getVisibleCount()) * idx;
+            track.style.transition = (animate && !reduceMotion) ? trackTransition : 'none';
+            track.style.transform = 'translate3d(-' + pct + '%, 0, 0)';
+            if (!animate || reduceMotion) {
+              void track.offsetWidth;
+            }
+          }
+
+          function updateDots() {
+            dotButtons.forEach(function (btn, idx) {
+              var pill = btn.querySelector('.review-dot-pill');
+              var isCurrent = idx === currentReal;
+              btn.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+              if (pill) {
+                pill.className = 'review-dot-pill block h-2 rounded-full transition-all ' +
+                  (isCurrent ? 'w-6 bg-[#1E1815]' : 'w-2 bg-hairline');
+              }
+            });
+          }
+
+          function flushSnap() {
+            if (snapTimer) {
+              clearTimeout(snapTimer);
+              snapTimer = null;
+            }
+            if (currentTrackIdx < cloneCount || currentTrackIdx >= cloneCount + totalReal) {
+              currentTrackIdx = cloneCount + currentReal;
+              applyTransform(currentTrackIdx, false);
+            }
+          }
+
+          function goToTrackIdx(nextTrackIdx, nextReal, animate) {
+            currentTrackIdx = nextTrackIdx;
+            currentReal = ((nextReal % totalReal) + totalReal) % totalReal;
+            updateDots();
+            applyTransform(currentTrackIdx, animate);
+
+            if (currentTrackIdx < cloneCount || currentTrackIdx >= cloneCount + totalReal) {
+              var targetRealTrack = cloneCount + currentReal;
+              if (animate && !reduceMotion) {
+                snapTimer = setTimeout(function () {
+                  snapTimer = null;
+                  currentTrackIdx = targetRealTrack;
+                  applyTransform(currentTrackIdx, false);
+                }, 520);
+              } else {
+                currentTrackIdx = targetRealTrack;
+                applyTransform(currentTrackIdx, false);
+              }
+            }
+          }
+
+          function step(delta) {
+            flushSnap();
+            goToTrackIdx(currentTrackIdx + delta, currentReal + delta, true);
+          }
+
+          if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+          if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+          dotButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              flushSnap();
+              var target = Number(btn.getAttribute('data-review-dot') || 0);
+              goToTrackIdx(cloneCount + target, target, true);
+            });
+          });
+
+          var startX = 0;
+          var deltaX = 0;
+          viewport.addEventListener('touchstart', function (e) {
+            startX = e.touches[0].clientX;
+            deltaX = 0;
+          }, { passive: true });
+          viewport.addEventListener('touchmove', function (e) {
+            deltaX = e.touches[0].clientX - startX;
+          }, { passive: true });
+          viewport.addEventListener('touchend', function () {
+            if (Math.abs(deltaX) > 45) {
+              step(deltaX < 0 ? 1 : -1);
+            }
+            deltaX = 0;
+          });
+
+          window.addEventListener('resize', function () {
+            flushSnap();
+            applyTransform(currentTrackIdx, false);
+          }, { passive: true });
+
+          updateDots();
+          applyTransform(currentTrackIdx, false);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

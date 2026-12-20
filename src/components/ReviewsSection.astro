@@ -1,0 +1,81 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+import { reviews } from '../data/reviews';
+---
+<section id="ulasan" class="py-16 sm:py-24 bg-champagne/60 border-y border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-xl mx-auto space-y-2 mb-10 reveal-up">
+      <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Testimoni Google Maps ({CLINIC_CONFIG.googleRating}★)</span>
+      <h2 class="font-serif text-[26px] min-[390px]:text-3xl sm:text-4xl font-semibold text-espresso">Pengalaman Pasien Kami</h2>
+      <p class="text-sm text-cocoa">Ulasan nyata dari {CLINIC_CONFIG.googleReviewCount} pasien yang mempercayakan perawatan kulitnya di {CLINIC_CONFIG.brandName}.</p>
+    </div>
+
+    <div id="review-viewport" class="overflow-hidden touch-pan-y reveal-up">
+      <div id="review-track" class="flex items-stretch will-change-transform">
+        {reviews.map((rev) => (
+          <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+            <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gold text-sm tracking-widest" aria-label="Rating 5 bintang">★★★★★</span>
+                  <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                </div>
+                <p class="text-sm text-espresso/90 leading-relaxed">{rev.quote}</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                <img
+                  src={rev.avatar}
+                  alt={rev.name}
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
+                  data-fallback="/image-fallback.svg"
+                  class="w-10 h-10 rounded-full object-cover object-top border border-gold/40 shrink-0 bg-champagne"
+                />
+                <div>
+                  <p class="text-xs font-bold text-espresso">{rev.name}</p>
+                  <p class="text-[11px] text-cocoa">{rev.treatment}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {reviews.length > 1 && (
+      <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 reveal-up stagger-1">
+        <button
+          type="button"
+          id="review-prev-btn"
+          aria-label="Testimoni sebelumnya"
+          class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-1" role="group" aria-label="Pilih slide testimoni">
+          {reviews.map((_, idx) => (
+            <button type="button" data-review-dot={idx} aria-label={`Testimoni ${idx + 1}`} class="review-dot-btn p-1.5 cursor-pointer">
+              <span class={`review-dot-pill block h-2 rounded-full transition-all ${idx === 0 ? 'w-6 bg-[#1E1815]' : 'w-2 bg-hairline'}`}></span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          id="review-next-btn"
+          aria-label="Testimoni berikutnya"
+          class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    )}
+  </div>
+</section>

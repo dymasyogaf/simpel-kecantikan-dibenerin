@@ -1,0 +1,55 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+
+const standardPillars = [
+  {
+    num: '01',
+    badge: 'Dokter Ber-SIP',
+    title: 'Pengawasan Medis Langsung',
+    desc: 'Seluruh tindakan dilakukan langsung oleh dokter spesialis dermatologi dan estetika tersertifikasi sesuai analisa kondisi kulit Anda.',
+    stagger: '',
+  },
+  {
+    num: '02',
+    badge: 'Transparan',
+    title: 'Bebas Hard-Selling di Klinik',
+    desc: 'Estimasi biaya disampaikan terbuka sejak awal melalui WhatsApp dan sebelum tindakan dimulai—tanpa biaya tersembunyi di kasir.',
+    stagger: 'stagger-1',
+  },
+  {
+    num: '03',
+    badge: 'Steril BPOM',
+    title: 'Alat FDA & Ampul Bersegel',
+    desc: 'Menggunakan perangkat Pico Laser berizin Kemenkes RI, serum injeksi BPOM yang dibuka di depan pasien, dan tip steril sekali pakai.',
+    stagger: 'stagger-2',
+  },
+];
+---
+<!-- DARK ESPRESSO LUXURY BAND: STANDAR KLINIK BUTIK -->
+<section class="py-16 sm:py-24 bg-[#1E1815] text-[#FAF7F2] relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-[radial-gradient(ellipse_at_center,rgba(176,141,87,0.14)_0%,transparent_70%)] pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+      <div class="max-w-xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#C9A46A]">The {CLINIC_CONFIG.brandShort} Standard</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Mengapa Pasien Memilih {CLINIC_CONFIG.brandShort}</h2>
+      </div>
+      <p class="text-sm text-[#C4B8AC] max-w-md leading-relaxed">
+        Setiap kunjungan dirancang dengan privasi tinggi, transparansi biaya sejak awal, dan pengawasan klinis penuh oleh dokter berizin.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {standardPillars.map((item) => (
+        <div class={`luxury-card reveal-up ${item.stagger} bg-white/[0.04] hover:bg-white/[0.07] rounded-3xl p-7 border border-white/10 hover:border-[#C9A46A]/50 space-y-4`}>
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-semibold text-[#C9A46A]">{item.num}</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#C4B8AC] border border-white/10 px-2.5 py-1 rounded-full">{item.badge}</span>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-white">{item.title}</h3>
+          <p class="text-sm text-[#C4B8AC] leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

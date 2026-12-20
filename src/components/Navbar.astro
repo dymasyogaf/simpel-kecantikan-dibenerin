@@ -1,0 +1,95 @@
+---
+import { CLINIC_CONFIG, NAV_LINKS, buildWaUrl } from '../data/clinicConfig';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const waHref = buildWaUrl();
+const isHome = Astro.url.pathname === '/';
+const linkPrefix = isHome ? '' : '/';
+---
+<!-- STICKY EDITORIAL NAVBAR (1-PAGE ANCHOR) -->
+<header class="sticky top-0 z-40 bg-[#FAF7F2]/98 border-b border-[#E5DDD0]">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+
+    <!-- Brand Mark -->
+    <a href={`${linkPrefix}#beranda`} class="shrink-0 flex items-center gap-2 sm:gap-2.5 group">
+      <img
+        src={CLINIC_CONFIG.logoPath}
+        alt={`Logo ${CLINIC_CONFIG.brandName}`}
+        width="40"
+        height="40"
+        decoding="async"
+        class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#C9A46A]/65 shadow-sm group-hover:border-[#B08D57] transition-colors shrink-0 bg-[#231B16]"
+      />
+      <div class="leading-none">
+        <span class="font-serif font-bold text-base sm:text-lg tracking-wider text-[#231B16] block whitespace-nowrap">{CLINIC_CONFIG.brandShort}</span>
+        <span class="text-[8px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#7C6D60] font-semibold block mt-1 whitespace-nowrap">{CLINIC_CONFIG.brandSub}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Anchor Navigation -->
+    <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 shrink-0">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={`${linkPrefix}#${link.id}`}
+          data-nav-target={link.id}
+          class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Primary WA CTA + Mobile Toggle -->
+    <div class="shrink-0 flex items-center gap-1.5 sm:gap-2.5">
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-[#231B16] hover:bg-[#3A2E26] text-[11px] sm:text-[13px] text-[#FAF7F2] font-medium leading-none whitespace-nowrap shrink-0 transition-colors"
+      >
+        <WhatsAppIcon class="w-3.5 h-3.5 text-[#DFC9A6] shrink-0" />
+        <span class="whitespace-nowrap">Chat WA</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Buka Menu Navigasi"
+        class="lg:hidden shrink-0 w-11 h-11 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-center text-[#231B16] hover:bg-[#F3ECE2] transition-colors"
+      >
+        <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-nav-drawer" class="hidden lg:hidden absolute top-full inset-x-0 bg-[#FAF7F2] border-b border-[#E5DDD0] px-4 pt-2 pb-5 space-y-1.5 shadow-boutique max-h-[calc(100dvh-75px)] overflow-y-auto">
+    {NAV_LINKS.map((link) => (
+      <a
+        href={`${linkPrefix}#${link.id}`}
+        data-mobile-nav-target={link.id}
+        class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors"
+      >
+        {link.label}
+      </a>
+    ))}
+    <div class="pt-2">
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 bg-[#231B16] hover:bg-[#3A2E26] text-[#FAF7F2] text-sm font-semibold py-3 rounded-full whitespace-nowrap transition-colors"
+      >
+        <WhatsAppIcon class="w-4 h-4 text-[#DFC9A6]" />
+        <span>Chat Admin via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>

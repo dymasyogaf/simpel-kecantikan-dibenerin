@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "simpel-kecantikan",
+  "compatibility_date": "2026-12-19",
+  "routes": [
+    {
+      "pattern": "simpel-kecantikan.dibenerin.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

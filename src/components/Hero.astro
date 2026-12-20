@@ -1,0 +1,120 @@
+---
+import { CLINIC_CONFIG, buildWaUrl, formatHoursRange } from '../data/clinicConfig';
+import { doctors } from '../data/doctors';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const leadDoctor = doctors[0];
+const waHeroHref = buildWaUrl();
+---
+<!-- Editorial Split-Screen Luxury Hero -->
+<section id="beranda" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+      <!-- Left Hero Copy -->
+      <div class="lg:col-span-7 min-w-0 max-w-full space-y-6 reveal-up is-visible">
+        <div class="inline-flex w-full sm:w-fit max-w-full flex-wrap items-center justify-center gap-2 bg-white/95 border border-gold/35 text-gold-dark px-3 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.14em] uppercase shadow-soft">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-dark"></span>
+          </span>
+          <span class="min-w-0 whitespace-normal break-words text-center">KLINIK ESTETIKA MEDIS • DOKTER SPESIALIS BER-SIP</span>
+        </div>
+
+        <h1 class="w-full min-w-0 font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[58px] font-semibold text-espresso leading-[1.09] tracking-tight">
+          Kilau Kulit Sehat dengan <span class="italic font-medium text-gold-dark">Sentuhan Medis Presisi</span>
+        </h1>
+
+        <p class="text-cocoa text-base sm:text-lg leading-relaxed max-w-xl">
+          Klinik estetika medis bernuansa butik privat di {CLINIC_CONFIG.cityLabel} di bawah pengawasan dokter ber-SIP. Lihat daftar layanan, jadwal praktik, dan langsung konsultasi dengan admin kami melalui WhatsApp.
+        </p>
+
+        <!-- Dual Luxury CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <a
+            href={waHeroHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-luxury inline-flex items-center justify-center gap-2.5 bg-[#1E1815] hover:bg-gold-dark text-white font-semibold text-sm sm:text-base px-8 py-4 rounded-full shadow-boutique"
+          >
+            <WhatsAppIcon class="w-4 h-4 text-[#DFC9A6] shrink-0" />
+            <span>Chat Admin via WhatsApp</span>
+          </a>
+          <a
+            href="#layanan"
+            class="btn-luxury inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-champagne text-espresso border border-gold/40 font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-soft"
+          >
+            <span>Lihat Daftar Layanan</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- 3 Editorial Trust Metrics -->
+        <div class="pt-7 border-t border-hairline/90 grid grid-cols-3 gap-2 sm:gap-6 max-w-xl">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">{CLINIC_CONFIG.googleRating}<span class="text-gold text-xl">★</span></p>
+            <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">{CLINIC_CONFIG.googleReviewCount} Ulasan Google Maps</p>
+          </div>
+          <div class="min-w-0 border-l border-hairline pl-2 sm:pl-6">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">100<span class="text-gold text-xl">%</span></p>
+            <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">Produk BPOM &amp; Alat FDA</p>
+          </div>
+          <div class="min-w-0 border-l border-hairline pl-2 sm:pl-6">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">{doctors.length}<span class="text-gold text-xl">+</span></p>
+            <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">Dokter Estetika Ber-SIP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Arch-Framed Editorial Portrait Composition -->
+      <div class="lg:col-span-5 flex justify-center reveal-up stagger-1 is-visible">
+        <div class="w-full max-w-[420px]">
+          <div class="relative arch-frame overflow-hidden bg-champagne aspect-[4/5] border border-white/80">
+            <img
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              data-fallback="/image-fallback.svg"
+              src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=950&q=85"
+              alt={`Perawatan wajah estetika medis ${CLINIC_CONFIG.brandName}`}
+              class="w-full h-full object-cover object-center transition duration-700 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1E1815]/55 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-light font-semibold">Signature Treatment</p>
+                <p class="font-serif text-base font-semibold">Pico Laser &amp; Salmon DNA</p>
+              </div>
+              <a
+                href="#layanan"
+                class="w-11 h-11 rounded-full bg-white/20 border border-white/30 flex items-center justify-center hover:bg-gold transition"
+                aria-label="Lihat Layanan"
+              >
+                →
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact status & medical director cards -->
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <div class="glass-card rounded-xl p-3">
+              <div class="flex items-start gap-2.5">
+                <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-1 shrink-0 ring-4 ring-emerald-600/15"></span>
+                <div>
+                  <p id="hero-status-label" class="text-xs font-bold text-espresso leading-snug">Buka Setiap Hari</p>
+                  <p class="text-[11px] text-cocoa mt-0.5">{formatHoursRange()}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-hairline">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-gold-dark">Direktur Medis Klinik</p>
+              <p class="text-xs sm:text-sm font-serif font-bold text-espresso mt-0.5">{leadDoctor.shortName}</p>
+              <p class="text-[10.5px] text-cocoa font-mono mt-0.5">SIP: {leadDoctor.sip}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
