@@ -1,81 +1,111 @@
 ---
-import { CLINIC_CONFIG } from '../data/clinicConfig';
 import { reviews } from '../data/reviews';
+import { CLINIC_CONFIG } from '../data/clinicConfig';
 ---
-<section id="ulasan" class="py-16 sm:py-24 bg-champagne/60 border-y border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-xl mx-auto space-y-2 mb-10 reveal-up">
-      <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Testimoni Google Maps ({CLINIC_CONFIG.googleRating}★)</span>
-      <h2 class="font-serif text-[26px] min-[390px]:text-3xl sm:text-4xl font-semibold text-espresso">Pengalaman Pasien Kami</h2>
-      <p class="text-sm text-cocoa">Ulasan nyata dari {CLINIC_CONFIG.googleReviewCount} pasien yang mempercayakan perawatan kulitnya di {CLINIC_CONFIG.brandName}.</p>
+<!-- PORTRAIT REVIEWS CAROUSEL (lumiel 00:13-00:15) -->
+<section id="ulasan" class="py-16 sm:py-24 bg-[#FFF5F7] border-b border-[#EED5DC]">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+      <div class="space-y-1.5 max-w-xl">
+        <h2 class="font-[family-name:var(--font-display)] font-semibold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08] text-[#4A0E1B]">
+          Setiap jenis kulit, <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">satu standar sehat</span>
+        </h2>
+      </div>
+
+      <div class="flex items-center justify-between md:justify-end gap-5">
+        <p class="text-xs sm:text-sm text-[#6F3E49] max-w-[230px]">
+          Rating <strong class="text-[#4A0E1B]">{CLINIC_CONFIG.googleRating}★</strong> dari {CLINIC_CONFIG.googleReviewCount} ulasan pasien di Google Maps.
+        </p>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="review-prev-btn"
+            aria-label="Testimoni sebelumnya"
+            class="w-10 h-10 rounded-full bg-white border border-[#EED5DC] hover:bg-[#4A0E1B] hover:border-[#4A0E1B] text-[#4A0E1B] hover:text-white flex items-center justify-center transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="review-next-btn"
+            aria-label="Testimoni berikutnya"
+            class="w-10 h-10 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white flex items-center justify-center transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div id="review-viewport" class="overflow-hidden touch-pan-y reveal-up">
       <div id="review-track" class="flex items-stretch will-change-transform">
-        {reviews.map((rev) => (
-          <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
-            <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="text-gold text-sm tracking-widest" aria-label="Rating 5 bintang">★★★★★</span>
-                  <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+        {reviews.map((rev, idx) => {
+          const tint = idx % 3 === 0 ? '#FCE6ED' : idx % 3 === 1 ? '#EFE5F7' : '#FDE9E4';
+          return (
+            <div class="review-slide w-full md:w-1/2 lg:w-1/3 xl:w-1/4 shrink-0 px-2">
+              <article class="group h-full bg-white rounded-3xl overflow-hidden border border-[#EED5DC] flex flex-col justify-between p-5 sm:p-6 shadow-[0_14px_32px_-24px_rgba(74,14,27,0.22)]">
+                <div class="space-y-4">
+                  <!-- Crisp Blush Header Strip with Sharp Portrait Avatar -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <img
+                        src={rev.avatar}
+                        alt={rev.name}
+                        width="64"
+                        height="64"
+                        loading="lazy"
+                        decoding="async"
+                        data-fallback="/image-fallback.svg"
+                        class="w-14 h-14 rounded-2xl object-cover object-top border-2 shrink-0 shadow-sm"
+                        style={`border-color: ${tint};`}
+                      />
+                      <div class="min-w-0">
+                        <p class="font-[family-name:var(--font-display)] font-bold text-sm text-[#4A0E1B] truncate">{rev.name}</p>
+                        <span class="text-[#E45570] text-xs tracking-wider block mt-0.5" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <span
+                    class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-[#4A0E1B] px-2.5 py-1 rounded-full"
+                    style={`background-color: ${tint};`}
+                  >
+                    {rev.treatment}
+                  </span>
+
+                  <p class="text-[13.5px] text-[#6F3E49] leading-relaxed">{rev.quote}</p>
                 </div>
-                <p class="text-sm text-espresso/90 leading-relaxed">{rev.quote}</p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
-                <img
-                  src={rev.avatar}
-                  alt={rev.name}
-                  width="40"
-                  height="40"
-                  loading="lazy"
-                  decoding="async"
-                  data-fallback="/image-fallback.svg"
-                  class="w-10 h-10 rounded-full object-cover object-top border border-gold/40 shrink-0 bg-champagne"
-                />
-                <div>
-                  <p class="text-xs font-bold text-espresso">{rev.name}</p>
-                  <p class="text-[11px] text-cocoa">{rev.treatment}</p>
+
+                <div class="mt-6 pt-3.5 border-t border-[#F4E3E8] flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#B0838E]">
+                  <span>Google Review</span>
+                  <span class="text-[#4A0E1B]">5.0</span>
                 </div>
-              </div>
-            </article>
-          </div>
-        ))}
+              </article>
+            </div>
+          );
+        })}
       </div>
     </div>
 
-    {reviews.length > 1 && (
-      <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 reveal-up stagger-1">
+    <!-- Dots -->
+    <div class="mt-7 flex items-center justify-center gap-1" role="group" aria-label="Pilih slide testimoni">
+      {reviews.map((rev, idx) => (
         <button
           type="button"
-          id="review-prev-btn"
-          aria-label="Testimoni sebelumnya"
-          class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
+          data-review-dot={idx}
+          aria-label={`Ulasan ${idx + 1}: ${rev.name}`}
+          class="review-dot-btn p-1.5"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
+          <span class={`review-dot-pill block h-2 rounded-full transition-all ${idx === 0 ? 'w-7 bg-[#4A0E1B]' : 'w-2 bg-[#E3C6CE]'}`}></span>
         </button>
+      ))}
+    </div>
 
-        <div class="flex items-center gap-1" role="group" aria-label="Pilih slide testimoni">
-          {reviews.map((_, idx) => (
-            <button type="button" data-review-dot={idx} aria-label={`Testimoni ${idx + 1}`} class="review-dot-btn p-1.5 cursor-pointer">
-              <span class={`review-dot-pill block h-2 rounded-full transition-all ${idx === 0 ? 'w-6 bg-[#1E1815]' : 'w-2 bg-hairline'}`}></span>
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          id="review-next-btn"
-          aria-label="Testimoni berikutnya"
-          class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-    )}
   </div>
 </section>

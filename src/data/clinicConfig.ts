@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
-  { id: 'beranda', label: 'Beranda', footerLabel: 'Beranda' },
   { id: 'layanan', label: 'Layanan', footerLabel: 'Layanan Unggulan' },
+  { id: 'filosofi', label: 'Filosofi', footerLabel: 'Filosofi Kami' },
   { id: 'dokter', label: 'Dokter', footerLabel: 'Tim Dokter' },
   { id: 'ulasan', label: 'Ulasan', footerLabel: 'Ulasan Pasien' },
   { id: 'lokasi', label: 'Lokasi', footerLabel: 'Lokasi & Jam Praktik' },
@@ -10,13 +10,14 @@ export const CLINIC_CONFIG = {
   isDemoMode: true,
   siteUrl: 'https://simpel-kecantikan.dibenerin.com',
   brandName: 'Aurelia Skin & Aesthetic Clinic',
-  brandShort: 'AURELIA',
+  brandShort: 'aurelia',
   brandSub: 'SKIN & AESTHETIC',
   agencyName: 'dibenerin.com',
   agencyUrl: 'https://dibenerin.com',
   clinicWaNumber: '6289661209500',
   clinicPhoneDisplay: '0896-6120-9500',
   clinicPhoneHref: 'tel:+6289661209500',
+  clinicInstagram: '@aureliaskin.id',
   address: 'Jl. Kaliurang KM 5.2 No. 18, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281',
   shortAddress: 'Jl. Kaliurang KM 5.2 No. 18, Depok, Sleman, Yogyakarta',
   cityLabel: 'Yogyakarta',
@@ -39,8 +40,8 @@ export const CLINIC_CONFIG = {
   logoPath: '/images/aurelia-logo.jpg',
   ogImagePath: '/og-image.jpg',
   ogTitle: 'Aurelia Skin & Aesthetic Clinic — Klinik Estetika Medis Yogyakarta',
-  ogDescription: 'Klinik estetika medis di Yogyakarta di bawah pengawasan dokter ber-SIP. Lihat layanan unggulan, jadwal dokter, lokasi Google Maps, dan chat langsung via WhatsApp.',
-  demoBannerText: 'Demo Paket Starter (1 Halaman Ringkas) untuk Klinik Kecantikan —',
+  ogDescription: 'Klinik estetika medis bernuansa editorial di Yogyakarta di bawah pengawasan dokter ber-SIP. Lihat layanan unggulan, jadwal dokter, dan konsultasi langsung via WhatsApp.',
+  demoBannerText: 'Demo by',
 } as const;
 
 export function buildWaUrl(message?: string): string {

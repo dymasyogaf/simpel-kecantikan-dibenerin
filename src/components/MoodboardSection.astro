@@ -1,0 +1,107 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+---
+<!-- THE MOODBOARD — SCRAPBOOK POLAROID COLLAGE (lumiel 00:09-00:12) -->
+<section class="py-16 sm:py-24 bg-[#FFF2F5] overflow-hidden border-b border-[#EED5DC]">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal-up">
+      <div>
+        <p class="font-[family-name:var(--font-display)] text-lg sm:text-xl font-medium text-[#9A6370]">
+          the moodboard
+        </p>
+        <h2 class="font-[family-name:var(--font-display)] font-semibold text-3xl sm:text-5xl tracking-[-0.03em] text-[#4A0E1B] leading-tight mt-1">
+          Kulit glowing, <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">tanpa buru-buru</span>
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[#6F3E49] max-w-xs sm:text-right">
+        Perpaduan medis ber-SIP, serum BPOM, dan suasana ruang perawatan tenang di {CLINIC_CONFIG.cityLabel}.
+      </p>
+    </div>
+
+    <!-- Curated Polaroid Scrapbook Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-7 items-center relative">
+
+      <!-- Polaroid 1 -->
+      <div data-polaroid class="polaroid-card bg-white p-2.5 sm:p-3 rounded-xl border border-[#EED5DC] md:-rotate-3">
+        <div class="aspect-[4/5] rounded-lg overflow-hidden bg-[#FCE6ED]">
+          <img
+            src="/images/editorial/model-melasma.webp"
+            alt="Pasien glowing Aurelia"
+            loading="lazy"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <p class="pt-2.5 pb-1 text-[11px] font-medium text-[#6F3E49] text-center">Healthy glass skin</p>
+      </div>
+
+      <!-- Typographic Quote Card + Floating Bottle -->
+      <div data-polaroid class="relative polaroid-card bg-[#FCE0E8] p-4 min-[400px]:p-6 sm:p-8 rounded-2xl border border-[#E45570]/20 md:rotate-2 flex flex-col items-center justify-center text-center aspect-[4/5]">
+        <img
+          src="/images/editorial/prod-blush-tube.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          class="hidden sm:block absolute -top-6 -right-4 h-24 w-auto object-contain rotate-12 product-drop-sm"
+        />
+        <p class="font-[family-name:var(--font-display)] font-bold text-lg min-[400px]:text-2xl sm:text-3xl leading-[1.08] tracking-[-0.03em] text-[#4A0E1B]">
+          Glow sehat,<br />
+          <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">setiap hari.</span>
+        </p>
+        <span class="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-white text-[#4A0E1B] text-[10px] font-bold uppercase tracking-[0.16em]">
+          Aurelia Ritual
+        </span>
+      </div>
+
+      <!-- Polaroid 3 -->
+      <div data-polaroid class="polaroid-card bg-white p-2.5 sm:p-3 rounded-xl border border-[#EED5DC] md:-rotate-2">
+        <div class="aspect-[4/5] rounded-lg overflow-hidden bg-[#EFE5F7] flex items-center justify-center p-6">
+          <img
+            src="/images/editorial/prod-lilac-ampoule.webp"
+            alt="Ampul perawatan kulit"
+            loading="lazy"
+            class="h-[88%] w-auto object-contain product-drop-sm"
+          />
+        </div>
+        <p class="pt-2.5 pb-1 text-[11px] font-medium text-[#6F3E49] text-center">Brightening &amp; laser</p>
+      </div>
+
+      <!-- Polaroid 4 with Burgundy Circular Stamp -->
+      <div data-polaroid class="relative polaroid-card bg-white p-2.5 sm:p-3 rounded-xl border border-[#EED5DC] md:rotate-3">
+        <div class="aspect-[4/5] rounded-lg overflow-hidden bg-[#FCE6ED]">
+          <img
+            src="/images/editorial/model-glassskin.webp"
+            alt="Senyum pasien puas Aurelia"
+            loading="lazy"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <p class="pt-2.5 pb-1 text-[11px] font-medium text-[#6F3E49] text-center">Pre-event glow</p>
+
+        <!-- Circular Brand Stamp Badge -->
+        <div data-spin-slow class="hidden sm:flex absolute -bottom-5 -left-5 w-20 h-20 rounded-full bg-[#4A0E1B] text-[#FAD3DF] border-4 border-[#FFF2F5] flex-col items-center justify-center text-center shadow-lg will-change-transform">
+          <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] leading-tight">100% BPOM</span>
+          <span class="font-[family-name:var(--font-display)] font-extrabold text-[11px] text-white leading-tight mt-0.5">BER-SIP</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom floating studio accents row -->
+    <div class="mt-10 sm:mt-14 flex flex-wrap items-center justify-center gap-5 sm:gap-12 reveal-up">
+      <div class="inline-flex items-center gap-3">
+        <img src="/images/editorial/prod-coral-serum.webp" alt="" aria-hidden="true" loading="lazy" class="h-12 w-auto object-contain -rotate-6 product-drop-sm" />
+        <span class="text-xs font-semibold text-[#4A0E1B]">Salmon DNA<br /><span class="text-[#9A6370] font-normal">Hidrasi mendalam</span></span>
+      </div>
+      <div class="inline-flex items-center gap-3">
+        <img src="/images/editorial/prod-burgundy-jar.webp" alt="" aria-hidden="true" loading="lazy" class="h-11 w-auto object-contain rotate-3 product-drop-sm" />
+        <span class="text-xs font-semibold text-[#4A0E1B]">Acne &amp; Barrier<br /><span class="text-[#9A6370] font-normal">Formula lembut medis</span></span>
+      </div>
+      <div class="inline-flex items-center gap-3">
+        <img src="/images/editorial/prod-rose-sculpt.webp" alt="" aria-hidden="true" loading="lazy" class="h-12 w-auto object-contain rotate-12 product-drop-sm" />
+        <span class="text-xs font-semibold text-[#4A0E1B]">Lift &amp; Sculpt<br /><span class="text-[#9A6370] font-normal">Tanpa prosedur bedah</span></span>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -3,63 +3,68 @@ import { doctors } from '../data/doctors';
 import { CLINIC_CONFIG, buildWaUrl } from '../data/clinicConfig';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
-<section id="dokter" class="py-16 sm:py-24 bg-ivory">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="max-w-2xl mx-auto text-center space-y-2.5 mb-12 reveal-up">
-      <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Tim Medis Tersertifikasi</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Dokter &amp; Jadwal Praktik</h2>
-      <p class="text-sm sm:text-base text-cocoa">
-        Konsultasi dan tindakan ditangani langsung oleh dokter ber-SIP aktif dengan pendekatan personal sesuai kebutuhan kulit Anda.
+<!-- EDITORIAL DOCTORS SHOWCASE -->
+<section id="dokter" class="py-16 sm:py-24 bg-[#FFF8FA] border-b border-[#EED5DC]">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 reveal-up">
+      <div class="space-y-1.5">
+        <p class="font-[family-name:var(--font-display)] text-base sm:text-lg font-medium text-[#9A6370]">
+          Tim medis ber-SIP
+        </p>
+        <h2 class="font-[family-name:var(--font-display)] font-semibold text-3xl sm:text-5xl tracking-[-0.03em] text-[#4A0E1B]">
+          Dokter &amp; Jadwal Praktik
+        </h2>
+      </div>
+      <p class="text-sm text-[#6F3E49] max-w-sm md:text-right">
+        Setiap tindakan ditangani langsung oleh dokter ber-SIP aktif sesuai hasil analisa kulit Anda.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-9">
       {doctors.map((doc, idx) => {
         const waHref = buildWaUrl(
           `Halo Admin ${CLINIC_CONFIG.brandName}, saya ingin menanyakan jadwal konsultasi dengan ${doc.name}.`
         );
         const stagger = idx === 1 ? 'stagger-1' : idx === 2 ? 'stagger-2' : '';
         return (
-          <article class={`luxury-card reveal-up ${stagger} bg-white rounded-3xl overflow-hidden border border-hairline flex flex-col`}>
-            <div class="relative aspect-square bg-champagne overflow-hidden">
+          <article class={`group reveal-up ${stagger} flex flex-col`}>
+            <div data-curtain data-curtain-radius="24px" class="relative aspect-[3/4] rounded-3xl overflow-hidden bg-[#F7E0E6] border border-[#EED5DC]">
               <img
                 src={doc.image}
                 alt={doc.name}
-                width="700"
-                height="700"
+                width="750"
+                height="1000"
                 loading="lazy"
                 decoding="async"
-                data-fallback="/image-fallback.svg"
-                class="card-img w-full h-full object-cover object-top"
+                class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
-              <span class="absolute bottom-3.5 left-3.5 right-3.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-[#1E1815]/90 text-[#DFC9A6] px-3 py-1.5 rounded-full text-center">
+              <span class="absolute top-4 left-4 text-[9.5px] font-bold uppercase tracking-[0.18em] bg-[#FFF5F7]/80 backdrop-blur-md text-[#4A0E1B] px-3 py-1.5 rounded-full border border-[#4A0E1B]/10">
                 {doc.roleBadge}
               </span>
             </div>
 
-            <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-              <div class="space-y-2">
-                <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">{doc.name}</h3>
-                <p class="text-[11px] font-mono text-gold-dark font-semibold">SIP: {doc.sip}</p>
-                <p class="text-sm text-cocoa leading-relaxed">{doc.bio}</p>
+            <div class="pt-5 pb-3 border-b border-[#EED5DC] flex flex-col flex-1 justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#4A0E1B] leading-snug">
+                    {doc.name}
+                  </h3>
+                </div>
+                <p class="text-[11px] font-mono font-semibold text-[#E45570]">SIP: {doc.sip}</p>
+                <p class="text-sm text-[#6F3E49] leading-relaxed">{doc.bio}</p>
               </div>
 
-              <div class="pt-4 border-t border-hairline space-y-3">
-                <div class="flex items-start gap-2 text-xs text-espresso/90">
-                  <svg class="w-4 h-4 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  <span class="leading-snug font-medium">{doc.schedule}</span>
-                </div>
-
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span class="text-xs font-medium text-[#4A0E1B]">{doc.schedule}</span>
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-champagne hover:bg-[#1E1815] text-espresso hover:text-white border border-gold/40 hover:border-[#1E1815] text-xs font-semibold transition-colors"
+                  class="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white text-xs font-semibold transition-colors shrink-0"
                 >
-                  <WhatsAppIcon class="w-3.5 h-3.5" />
-                  <span>Tanya Jadwal Dokter</span>
+                  <WhatsAppIcon class="w-3.5 h-3.5 text-[#FAD3DF]" />
+                  <span>Tanya Jadwal</span>
                 </a>
               </div>
             </div>
@@ -67,5 +72,6 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
         );
       })}
     </div>
+
   </div>
 </section>

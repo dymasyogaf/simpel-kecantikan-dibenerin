@@ -1,19 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import LuxuryMarquee from '../components/LuxuryMarquee.astro';
 import ServicesSection from '../components/ServicesSection.astro';
+import PhilosophySection from '../components/PhilosophySection.astro';
 import StandardsBand from '../components/StandardsBand.astro';
+import SpotlightSection from '../components/SpotlightSection.astro';
+import MoodboardSection from '../components/MoodboardSection.astro';
 import DoctorsSection from '../components/DoctorsSection.astro';
 import ReviewsSection from '../components/ReviewsSection.astro';
+import CampaignBanner from '../components/CampaignBanner.astro';
 import LocationSection from '../components/LocationSection.astro';
 ---
 <BaseLayout includeSchema={true}>
   <Hero />
-  <LuxuryMarquee />
   <ServicesSection />
+  <PhilosophySection />
   <StandardsBand />
+  <SpotlightSection />
+  <MoodboardSection />
   <DoctorsSection />
   <ReviewsSection />
+  <CampaignBanner />
   <LocationSection />
 </BaseLayout>

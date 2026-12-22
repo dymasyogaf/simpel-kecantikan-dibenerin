@@ -1,0 +1,71 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+<!-- QUICK-VIEW TREATMENT SLIDE-OVER DRAWER -->
+<div id="treatment-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-[#330812]/45 backdrop-blur-xs opacity-0"></div>
+
+  <div
+    id="drawer-panel"
+    class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-full sm:max-w-md bg-[#FFF8FA] border-l border-[#EED5DC] shadow-2xl translate-x-full flex flex-col overflow-y-auto"
+  >
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[#EED5DC]">
+      <span id="drawer-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E45570]">Treatment</span>
+      <button
+        type="button"
+        id="drawer-close"
+        aria-label="Tutup detail treatment"
+        class="w-9 h-9 rounded-full bg-white hover:bg-[#4A0E1B] text-[#4A0E1B] hover:text-white border border-[#EED5DC] flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 space-y-6 flex-1">
+      <div id="drawer-stage" data-drawer-stagger class="rounded-3xl bg-[#FCE6ED] aspect-[4/3] flex items-center justify-center p-6">
+        <img id="drawer-img" src="" alt="" class="idle-float-slow max-h-full w-auto object-contain product-drop" />
+      </div>
+
+      <div data-drawer-stagger class="space-y-2.5">
+        <h3 id="drawer-title" class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-[#4A0E1B] leading-tight">
+          Nama Treatment
+        </h3>
+        <div class="grid grid-cols-2 border-y border-[#EED5DC] py-3.5">
+          <div class="pr-4">
+            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#A06A76]">Durasi</span>
+            <span id="drawer-duration" class="block text-sm font-bold text-[#4A0E1B] mt-0.5">45 Menit</span>
+          </div>
+          <div class="pl-4 border-l border-[#EED5DC]">
+            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#A06A76]">Downtime</span>
+            <span id="drawer-downtime" class="block text-sm font-bold text-[#4A0E1B] mt-0.5">Zero Downtime</span>
+          </div>
+        </div>
+        <p id="drawer-summary" class="text-sm text-[#6F3E49] leading-relaxed pt-1"></p>
+      </div>
+
+      <div data-drawer-stagger class="space-y-2.5 pt-2 border-t border-[#EED5DC]">
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A6370]">Yang Anda Dapatkan</p>
+        <ul id="drawer-benefits" class="space-y-2 text-sm text-[#4A0E1B]"></ul>
+      </div>
+    </div>
+
+    <div class="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#EED5DC] bg-white space-y-3">
+      <div class="flex items-baseline justify-between">
+        <span class="text-xs uppercase tracking-[0.14em] font-semibold text-[#9A6370]">Tarif Mulai Dari</span>
+        <span id="drawer-price" class="font-[family-name:var(--font-display)] font-bold text-2xl text-[#4A0E1B] tabular-nums"></span>
+      </div>
+      <a
+        id="drawer-wa"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 bg-[#4A0E1B] hover:bg-[#E45570] text-white text-sm font-semibold py-3.5 rounded-full transition-colors"
+      >
+        <WhatsAppIcon class="w-4 h-4 text-[#FAD3DF]" />
+        <span>Tanya &amp; Booking via WA</span>
+      </a>
+    </div>
+  </div>
+</div>
