@@ -15,7 +15,12 @@ declare global {
   }
 }
 
+let __aureliaMotionInited = false;
+
 export function initAureliaMotion() {
+  if (__aureliaMotionInited) return;
+  __aureliaMotionInited = true;
+
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -227,16 +232,7 @@ export function initAureliaMotion() {
     });
   }
 
-  // 6. Smooth Scroll-Triggered Reveal-Up Elements
-  ScrollTrigger.batch('.reveal-up', {
-    start: 'top 86%',
-    once: true,
-    onEnter: (batch) => {
-      batch.forEach((el) => el.classList.add('is-visible'));
-    },
-  });
-
-  // 7. Editorial Image Curtain Reveals ([data-curtain])
+  // 6. Editorial Image Curtain Reveals ([data-curtain])
   document.querySelectorAll<HTMLElement>('[data-curtain]').forEach((wrap) => {
     const img = wrap.querySelector('img');
     const radius = wrap.dataset.curtainRadius || '24px';

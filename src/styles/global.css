@@ -135,24 +135,23 @@ html.lenis body {
 .btn-sheen {
   position: relative;
   overflow: hidden;
-  will-change: transform;
 }
 
 .btn-sheen::after {
   content: "";
   position: absolute;
   top: 0;
-  left: -130%;
+  left: 0;
   width: 65%;
   height: 100%;
   background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
-  transform: skewX(-22deg);
-  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .btn-sheen:hover::after {
-  left: 150%;
+  transform: translateX(260%) skewX(-22deg);
 }
 
 /* Nanjakin-inspired breathing product float & studio floor shadow */

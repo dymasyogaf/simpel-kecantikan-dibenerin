@@ -18,7 +18,7 @@ const spotlightItems = treatments.filter((t) => t.spotlight).map((t) => ({
 }));
 
 const initial = spotlightItems[0];
-const spotlightDataJson = JSON.stringify(spotlightItems);
+const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c');
 ---
 <!-- SPLIT INTERACTIVE "REKOMENDASI" WITH NANJAKIN-INSPIRED CURVED ORBITAL STAGE -->
 <section id="rekomendasi" class="bg-[#FDF0F3] border-b border-[#EED5DC] overflow-hidden">
@@ -50,8 +50,8 @@ const spotlightDataJson = JSON.stringify(spotlightItems);
       <!-- Crossfading Ambient Backdrop Aura -->
       <div
         id="spotlight-glow"
-        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full blur-[78px] opacity-90 transition-colors duration-700"
-        style={`background-color: ${initial.accentBg};`}
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full opacity-90"
+        style={`background: radial-gradient(circle, ${initial.accentBg} 0%, transparent 68%);`}
       ></div>
 
       <!-- Top Row: Title + Nanjakin Pill Controls (< •••• >) -->
@@ -389,11 +389,11 @@ const spotlightDataJson = JSON.stringify(spotlightItems);
         if (pill) {
           pill.className =
             'spotlight-dot-pill block h-1.5 rounded-full transition-all duration-300 ' +
-            (active ? 'w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]');
+            (active ? 'w-5 sm:w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]');
         }
       });
 
-      if (glowEl) glowEl.style.backgroundColor = item.accentBg;
+      if (glowEl) glowEl.style.background = `radial-gradient(circle, ${item.accentBg} 0%, transparent 68%)`;
       if (waEl) waEl.href = item.waHref;
 
       const applyText = () => {
