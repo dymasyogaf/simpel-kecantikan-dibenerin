@@ -35,7 +35,7 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
       />
       <div class="absolute inset-0 bg-gradient-to-t from-[#4A0E1B]/55 via-transparent to-transparent"></div>
       <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between gap-3">
-        <div class="bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/60 shadow-sm">
+        <div class="bg-white/95 rounded-2xl px-4 py-3 border border-white/80 shadow-sm">
           <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E45570]">Pilihan Favorit Pasien</p>
           <p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[#4A0E1B] mt-0.5">
             Rekomendasi Dokter Estetika
@@ -54,73 +54,41 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
         style={`background: radial-gradient(circle, ${initial.accentBg} 0%, transparent 68%);`}
       ></div>
 
-      <!-- Top Row: Title + Nanjakin Pill Controls (< •••• >) -->
+      <!-- Top Row -->
       <div class="relative z-30 flex items-center justify-between gap-4">
-        <h2 class="font-[family-name:var(--font-display)] font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-[#4A0E1B]">
+        <h2 class="font-[family-name:var(--font-display)] font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-[#4A0E1B] shrink-0">
           Rekomendasi
         </h2>
-
-        <div class="flex items-center gap-2.5">
-          <button
-            type="button"
-            id="spotlight-prev"
-            data-magnetic
-            aria-label="Treatment sebelumnya"
-            class="w-10 h-10 rounded-full bg-white/90 hover:bg-[#4A0E1B] text-[#4A0E1B] hover:text-white border border-[#EED5DC] flex items-center justify-center transition-colors shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          <div class="flex items-center gap-1 sm:gap-1.5 px-0.5 sm:px-1" role="group" aria-label="Indikator rekomendasi">
-            {spotlightItems.map((item, idx) => (
-              <button
-                type="button"
-                data-spotlight-dot={idx}
-                aria-label={`Lihat ${item.shortTitle}`}
-                class="spotlight-dot p-0.5 sm:p-1"
-              >
-                <span class={`spotlight-dot-pill block h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 sm:w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]'}`}></span>
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            id="spotlight-next"
-            data-magnetic
-            aria-label="Treatment berikutnya"
-            class="w-10 h-10 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white flex items-center justify-center transition-colors shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
+        <span id="spotlight-top-count" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A06A76] tabular-nums">
+          01 / {String(spotlightItems.length).padStart(2, '0')}
+        </span>
       </div>
 
-      <!-- Middle Row: Left Quick Pills + Right Persistent Orbital Stage -->
-      <div class="relative z-20 my-6 sm:my-4 grid grid-cols-1 sm:grid-cols-12 items-center gap-6">
-        <div class="sm:col-span-4 relative z-30 flex flex-nowrap sm:flex-col gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-1 px-1 pb-1 sm:pb-0" role="tablist" aria-label="Pilih treatment rekomendasi">
-          {spotlightItems.map((item, idx) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-spotlight-idx={idx}
-              class={`spotlight-tab shrink-0 whitespace-nowrap text-left px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-all duration-300 ${idx === 0 ? 'bg-[#4A0E1B] text-white shadow-sm' : 'bg-white/85 text-[#6F3E49] hover:bg-white border border-[#EED5DC]'}`}
-            >
-              {item.shortTitle}
-            </button>
-          ))}
-        </div>
-
+      <!-- Middle Row: Orbital Stage (Bottle Left-Center, Active Title Upper-Right, Preview Lower-Right) + Bottom Arrows -->
+      <div class="relative z-20 my-5 sm:my-6 w-full flex flex-col items-center">
         <!-- PERSISTENT 3D ORBITAL STAGE (All 5 items stay mounted & arc along parabola) -->
-        <div class="sm:col-span-8 flex items-center justify-center relative">
+        <div class="relative w-full max-w-[340px] min-[420px]:max-w-[380px] sm:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] flex items-center justify-center">
+          <!-- Active Treatment Title tucked into the upper-right empty space beside the bottle -->
+          <div class="pointer-events-none absolute top-1 sm:top-3 right-0 z-30 text-right max-w-[52%] sm:max-w-[48%] space-y-1">
+            <p id="spotlight-cat" class="text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E45570] leading-snug">
+              {initial.categoryLabel}
+            </p>
+            <span class="spotlight-title-mask">
+              <h3
+                id="spotlight-title"
+                class="font-[family-name:var(--font-display)] font-bold text-2xl min-[390px]:text-[28px] sm:text-4xl lg:text-[42px] xl:text-5xl tracking-[-0.035em] leading-[1.02] text-[#4A0E1B]"
+              >
+                {initial.shortTitle}
+              </h3>
+            </span>
+            <p id="spotlight-meta" class="text-[10.5px] sm:text-xs font-medium text-[#8A5461] leading-snug">
+              {initial.duration} • {initial.downtime}
+            </p>
+          </div>
+
           <div
             id="orbital-stage"
-            class="relative w-[200px] h-[220px] min-[420px]:w-[235px] min-[420px]:h-[255px] md:w-[230px] md:h-[255px] lg:w-[270px] lg:h-[290px] xl:w-[320px] xl:h-[330px]"
+            class="relative w-[200px] h-[230px] min-[420px]:w-[235px] min-[420px]:h-[260px] md:w-[240px] md:h-[265px] lg:w-[270px] lg:h-[295px] xl:w-[310px] xl:h-[330px]"
           >
             {spotlightItems.map((item, idx) => (
               <div
@@ -128,7 +96,7 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
                 data-orbital-idx={idx}
                 data-role={idx === 0 ? 'center' : idx === 1 ? 'preview' : idx === spotlightItems.length - 1 ? 'exit' : 'hidden'}
                 title={idx === 1 ? `Lihat ${item.shortTitle}` : undefined}
-                style="transform-origin: center center; will-change: transform, opacity;"
+                style="transform-origin: center center;"
               >
                 <div class={`orbital-inner relative w-full h-full flex items-center justify-center ${idx === 0 ? 'orbital-product-float' : ''}`}>
                   <img
@@ -136,12 +104,12 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
                     alt={item.name}
                     draggable="false"
                     decoding="async"
-                    class="max-h-[92%] max-w-[92%] w-auto h-auto object-contain drop-shadow-[0_24px_30px_rgba(74,14,27,0.2)]"
+                    class="max-h-[88%] max-w-[74%] w-auto h-auto object-contain"
                   />
                 </div>
                 <div
                   aria-hidden="true"
-                  class={`orbital-shadow pointer-events-none absolute left-1/2 bottom-[1%] w-[62%] h-[8%] rounded-full bg-[#4A0E1B]/45 blur-[14px] ${idx === 0 ? 'orbital-shadow-breath' : '-translate-x-1/2 opacity-30'}`}
+                  class={`orbital-shadow orbital-shadow-grad pointer-events-none absolute left-1/2 bottom-0 w-[64%] h-[14%] rounded-full ${idx === 0 ? 'orbital-shadow-breath' : '-translate-x-1/2 opacity-30'}`}
                 ></div>
               </div>
             ))}
@@ -155,22 +123,36 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
             </span>
           </div>
         </div>
+
+        <div class="relative z-30 mt-5 sm:mt-6 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            id="spotlight-prev"
+            data-magnetic
+            aria-label="Treatment sebelumnya"
+            class="w-10 h-10 rounded-full bg-white/95 active:bg-[#4A0E1B] active:text-white active:border-[#4A0E1B] active:scale-95 text-[#4A0E1B] border border-[#EED5DC] flex items-center justify-center transition-all duration-150 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="spotlight-next"
+            data-magnetic
+            aria-label="Treatment berikutnya"
+            class="w-10 h-10 rounded-full bg-white/95 active:bg-[#4A0E1B] active:text-white active:border-[#4A0E1B] active:scale-95 text-[#4A0E1B] border border-[#EED5DC] flex items-center justify-center transition-all duration-150 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Bottom Row: Masked Giant Title + Summary + Price + CTA -->
+      <!-- Bottom Row: Summary + Price + CTA -->
       <div class="relative z-30 space-y-4">
-        <div class="border-t border-[#EED5DC] pt-5 space-y-2 max-w-lg">
-          <p id="spotlight-cat" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E45570]">
-            {initial.categoryLabel} • {initial.duration} • {initial.downtime}
-          </p>
-          <span class="spotlight-title-mask">
-            <h3
-              id="spotlight-title"
-              class="font-[family-name:var(--font-display)] font-bold text-3xl min-[400px]:text-4xl sm:text-5xl xl:text-6xl tracking-[-0.04em] leading-[1.02] text-[#4A0E1B] will-change-transform"
-            >
-              {initial.shortTitle}
-            </h3>
-          </span>
+        <div class="border-t border-[#EED5DC] pt-5 max-w-lg">
           <p id="spotlight-summary" class="text-sm text-[#6F3E49] leading-relaxed">
             {initial.summary}
           </p>
@@ -242,10 +224,10 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.orbital-item'));
-    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spotlight-idx]'));
-    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spotlight-dot]'));
+    const topCountEl = document.getElementById('spotlight-top-count');
     const titleEl = document.getElementById('spotlight-title');
     const catEl = document.getElementById('spotlight-cat');
+    const metaEl = document.getElementById('spotlight-meta');
     const summaryEl = document.getElementById('spotlight-summary');
     const priceEl = document.getElementById('spotlight-price');
     const waEl = document.getElementById('spotlight-wa') as HTMLAnchorElement | null;
@@ -271,10 +253,10 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
       const isTablet = w >= 768 && w < 1024;
       const isLaptop = w >= 1024 && w < 1280;
 
-      const px = isTiny ? 88 : isMob ? 108 : isTablet ? 98 : isLaptop ? 162 : 210;
-      const py = isTiny ? 56 : isMob ? 64 : isTablet ? 74 : isLaptop ? 94 : 112;
-      const cx = isTiny ? -14 : isMob ? -16 : isTablet ? -16 : -18;
-      const pScale = isTiny ? 0.36 : 0.35;
+      const px = isTiny ? 78 : isMob ? 92 : isTablet ? 105 : isLaptop ? 132 : 158;
+      const py = isTiny ? 66 : isMob ? 74 : isTablet ? 82 : isLaptop ? 94 : 106;
+      const cx = isTiny ? -54 : isMob ? -66 : isTablet ? -74 : isLaptop ? -88 : -102;
+      const pScale = isTiny ? 0.34 : 0.35;
 
       switch (role) {
         case 'center':
@@ -372,33 +354,16 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
     function updateUi(instant = false) {
       const item = items[activeIndex];
 
-      tabs.forEach((btn, i) => {
-        const active = i === activeIndex;
-        btn.setAttribute('aria-selected', String(active));
-        btn.className =
-          'spotlight-tab shrink-0 whitespace-nowrap text-left px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-all duration-300 ' +
-          (active
-            ? 'bg-[#4A0E1B] text-white shadow-sm'
-            : 'bg-white/85 text-[#6F3E49] hover:bg-white border border-[#EED5DC]');
-      });
-
-      dots.forEach((btn, i) => {
-        const pill = btn.querySelector('.spotlight-dot-pill');
-        const active = i === activeIndex;
-        btn.setAttribute('aria-current', active ? 'true' : 'false');
-        if (pill) {
-          pill.className =
-            'spotlight-dot-pill block h-1.5 rounded-full transition-all duration-300 ' +
-            (active ? 'w-5 sm:w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]');
-        }
-      });
-
       if (glowEl) glowEl.style.background = `radial-gradient(circle, ${item.accentBg} 0%, transparent 68%)`;
       if (waEl) waEl.href = item.waHref;
+      if (topCountEl) {
+        topCountEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+      }
 
       const applyText = () => {
         if (titleEl) titleEl.textContent = item.shortTitle;
-        if (catEl) catEl.textContent = `${item.categoryLabel} • ${item.duration} • ${item.downtime}`;
+        if (catEl) catEl.textContent = item.categoryLabel;
+        if (metaEl) metaEl.textContent = `${item.duration} • ${item.downtime}`;
         if (summaryEl) summaryEl.textContent = item.summary;
         if (priceEl) priceEl.textContent = item.priceFormatted;
       };
@@ -411,13 +376,15 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
       // Masked title & crisp text cross-slide
       const tl = gsap.timeline();
       if (titleEl) tl.to(titleEl, { yPercent: -105, opacity: 0, duration: 0.2, ease: 'power2.in' }, 0);
-      if (catEl) tl.to(catEl, { y: -8, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0);
+      if (catEl) tl.to(catEl, { y: -6, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0);
+      if (metaEl) tl.to(metaEl, { opacity: 0, duration: 0.16 }, 0);
       if (summaryEl) tl.to(summaryEl, { opacity: 0, duration: 0.16 }, 0);
       if (priceEl) tl.to(priceEl, { opacity: 0, y: -4, duration: 0.16 }, 0);
       tl.add(applyText);
       if (titleEl) tl.fromTo(titleEl, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.56, ease: 'power4.out' });
-      if (catEl) tl.fromTo(catEl, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, '<0.04');
-      if (summaryEl) tl.fromTo(summaryEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '<0.05');
+      if (catEl) tl.fromTo(catEl, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, '<0.04');
+      if (metaEl) tl.fromTo(metaEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' }, '<0.04');
+      if (summaryEl) tl.fromTo(summaryEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '<0.04');
       if (priceEl) tl.fromTo(priceEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '<');
     }
 
@@ -437,14 +404,22 @@ const spotlightDataJson = JSON.stringify(spotlightItems).replace(/</g, '\\u003c'
       });
     });
 
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => goTo(Number(btn.dataset.spotlightIdx || 0)));
-    });
-    dots.forEach((btn) => {
-      btn.addEventListener('click', () => goTo(Number(btn.dataset.spotlightDot || 0)));
-    });
-    if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+    const pressTimers = new WeakMap<HTMLElement, number>();
+    const flashArrowBtn = (btn: HTMLElement | null) => {
+      if (!btn) return;
+      const prevTimer = pressTimers.get(btn);
+      if (prevTimer) window.clearTimeout(prevTimer);
+      btn.classList.remove('bg-white/95', 'text-[#4A0E1B]', 'border-[#EED5DC]');
+      btn.classList.add('bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]', 'scale-95');
+      const timer = window.setTimeout(() => {
+        btn.classList.remove('bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]', 'scale-95');
+        btn.classList.add('bg-white/95', 'text-[#4A0E1B]', 'border-[#EED5DC]');
+      }, 220);
+      pressTimers.set(btn, timer);
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { flashArrowBtn(prevBtn); goTo(activeIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { flashArrowBtn(nextBtn); goTo(activeIndex + 1); });
 
     // Touch swipe support just like Nanjakin
     if (touchArea) {

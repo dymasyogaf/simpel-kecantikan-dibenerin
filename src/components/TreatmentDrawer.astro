@@ -2,12 +2,12 @@
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 <!-- QUICK-VIEW TREATMENT SLIDE-OVER DRAWER -->
-<div id="treatment-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-  <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-[#330812]/45 backdrop-blur-xs opacity-0"></div>
+<div id="treatment-drawer" class="fixed inset-0 z-50 hidden overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-[#330812]/55 opacity-0 touch-none"></div>
 
   <div
     id="drawer-panel"
-    class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-full sm:max-w-md bg-[#FFF8FA] border-l border-[#EED5DC] shadow-2xl translate-x-full flex flex-col overflow-y-auto"
+    class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-full sm:max-w-md bg-[#FFF8FA] border-l border-[#EED5DC] shadow-2xl translate-x-full flex flex-col overflow-y-auto overscroll-contain"
   >
     <div class="flex items-center justify-between px-6 py-5 border-b border-[#EED5DC]">
       <span id="drawer-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E45570]">Treatment</span>
@@ -25,7 +25,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 
     <div class="p-6 space-y-6 flex-1">
       <div id="drawer-stage" data-drawer-stagger class="rounded-3xl bg-[#FCE6ED] aspect-[4/3] flex items-center justify-center p-6">
-        <img id="drawer-img" src="" alt="" class="idle-float-slow max-h-full w-auto object-contain product-drop" />
+        <img id="drawer-img" src="" alt="" class="max-h-full w-auto object-contain" />
       </div>
 
       <div data-drawer-stagger class="space-y-2.5">

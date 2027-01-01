@@ -87,7 +87,7 @@ const linkPrefix = isHome ? '' : '/';
   </div>
 
   <!-- Mobile Dropdown Drawer -->
-  <div id="mobile-nav-drawer" class="hidden lg:hidden absolute top-full inset-x-0 bg-[#FFF5F7]/98 backdrop-blur-md border-b border-[#EED5DC] px-5 pt-11 pb-6 space-y-1.5 shadow-xl z-30 max-h-[calc(100dvh-76px)] overflow-y-auto">
+  <div id="mobile-nav-drawer" class="hidden lg:hidden absolute top-full inset-x-0 bg-[#FFF5F7] border-b border-[#EED5DC] px-5 pt-11 pb-6 space-y-1.5 shadow-xl z-30 max-h-[calc(100dvh-76px)] overflow-y-auto">
     {NAV_LINKS.map((link) => (
       <a
         href={`${linkPrefix}#${link.id}`}

@@ -78,15 +78,37 @@ const runtimeConfigJson = safeJson({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} />
+    <meta name="theme-color" content="#FAD3DF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href={CLINIC_CONFIG.logoPath} />
     {clinicSchemaJson && <script type="application/ld+json" set:html={clinicSchemaJson}></script>}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link
+      id="google-fonts-css"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
     />
+    <script is:inline>
+      (function () {
+        var l = document.getElementById('google-fonts-css');
+        if (!l) return;
+        if (l.sheet) { l.media = 'all'; return; }
+        l.addEventListener('load', function () { l.media = 'all'; }, { once: true });
+      })();
+    </script>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="antialiased selection:bg-[#FAD3DF] selection:text-[#4A0E1B] flex flex-col min-h-screen">
     <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
@@ -139,8 +161,8 @@ const runtimeConfigJson = safeJson({
             var isOpen = nowMins >= openMins && nowMins < closeMins;
             if (isOpen) {
               label.textContent = 'Buka Sekarang';
-              dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-[#E45570]';
-              if (ping) ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E45570] opacity-60';
+              dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-[#E45570] ring-4 ring-[#E45570]/20';
+              if (ping) ping.className = 'hidden';
             } else {
               label.textContent = 'Tutup • Buka ' + (cfg.openTimeLabel || '09.30') + ' ' + (cfg.timezoneLabel || 'WIB');
               dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-[#A47985]';
@@ -268,8 +290,33 @@ const runtimeConfigJson = safeJson({
         var tdPrice = document.getElementById('drawer-price');
         var tdWa = document.getElementById('drawer-wa');
 
+        var pageScrollLocked = false;
+        var drawerCloseTimer = null;
+        function lockPageScroll() {
+          if (pageScrollLocked) return;
+          pageScrollLocked = true;
+          var sbw = window.innerWidth - document.documentElement.clientWidth;
+          document.documentElement.style.overflow = 'hidden';
+          document.documentElement.style.overscrollBehavior = 'none';
+          document.body.style.overflow = 'hidden';
+          if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+        }
+
+        function unlockPageScroll() {
+          if (!pageScrollLocked) return;
+          pageScrollLocked = false;
+          document.documentElement.style.overflow = '';
+          document.documentElement.style.overscrollBehavior = '';
+          document.body.style.overflow = '';
+          document.body.style.paddingRight = '';
+        }
+
         function openDrawer(data) {
           if (!tdRoot || !tdBackdrop || !tdPanel) return;
+          if (drawerCloseTimer) {
+            clearTimeout(drawerCloseTimer);
+            drawerCloseTimer = null;
+          }
           if (tdCat) tdCat.textContent = data.categoryLabel || 'Treatment';
           if (tdTitle) tdTitle.textContent = data.name || '';
           if (tdDur) tdDur.textContent = data.duration || '';
@@ -292,8 +339,9 @@ const runtimeConfigJson = safeJson({
               tdBen.appendChild(li);
             });
           }
+          tdPanel.scrollTop = 0;
           tdRoot.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
+          lockPageScroll();
           if (window.__aureliaMotion && window.__aureliaMotion.stopScroll) {
             window.__aureliaMotion.stopScroll();
           }
@@ -310,11 +358,13 @@ const runtimeConfigJson = safeJson({
           if (!tdRoot || !tdBackdrop || !tdPanel) return;
           tdBackdrop.classList.add('opacity-0');
           tdPanel.classList.add('translate-x-full');
-          document.body.style.overflow = '';
+          unlockPageScroll();
           if (window.__aureliaMotion && window.__aureliaMotion.startScroll) {
             window.__aureliaMotion.startScroll();
           }
-          setTimeout(function () {
+          if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
+          drawerCloseTimer = setTimeout(function () {
+            drawerCloseTimer = null;
             tdRoot.classList.add('hidden');
           }, 300);
         }
@@ -433,8 +483,19 @@ const runtimeConfigJson = safeJson({
               goToTrackIdx(currentTrackIdx + delta, currentReal + delta, true);
             }
 
-            if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
-            if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+            function flashReviewArrow(btn) {
+              if (!btn) return;
+              if (btn._pressTimer) window.clearTimeout(btn._pressTimer);
+              btn.classList.remove('bg-white/95', 'text-[#4A0E1B]', 'border-[#EED5DC]');
+              btn.classList.add('bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]', 'scale-95');
+              btn._pressTimer = window.setTimeout(function () {
+                btn.classList.remove('bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]', 'scale-95');
+                btn.classList.add('bg-white/95', 'text-[#4A0E1B]', 'border-[#EED5DC]');
+              }, 220);
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', function () { flashReviewArrow(prevBtn); step(-1); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { flashReviewArrow(nextBtn); step(1); });
             dotButtons.forEach(function (btn) {
               btn.addEventListener('click', function () {
                 flushSnap();

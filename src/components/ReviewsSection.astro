@@ -13,34 +13,9 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
         </h2>
       </div>
 
-      <div class="flex items-center justify-between md:justify-end gap-5">
-        <p class="text-xs sm:text-sm text-[#6F3E49] max-w-[230px]">
-          Rating <strong class="text-[#4A0E1B]">{CLINIC_CONFIG.googleRating}★</strong> dari {CLINIC_CONFIG.googleReviewCount} ulasan pasien di Google Maps.
-        </p>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            id="review-prev-btn"
-            aria-label="Testimoni sebelumnya"
-            class="w-10 h-10 rounded-full bg-white border border-[#EED5DC] hover:bg-[#4A0E1B] hover:border-[#4A0E1B] text-[#4A0E1B] hover:text-white flex items-center justify-center transition-colors shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            id="review-next-btn"
-            aria-label="Testimoni berikutnya"
-            class="w-10 h-10 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white flex items-center justify-center transition-colors shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
+      <p class="text-xs sm:text-sm text-[#6F3E49] max-w-[230px] md:text-right">
+        Rating <strong class="text-[#4A0E1B]">{CLINIC_CONFIG.googleRating}★</strong> dari {CLINIC_CONFIG.googleReviewCount} ulasan pasien di Google Maps.
+      </p>
     </div>
 
     <div id="review-viewport" class="overflow-hidden touch-pan-y reveal-up">
@@ -93,18 +68,28 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
       </div>
     </div>
 
-    <!-- Dots -->
-    <div class="mt-7 flex items-center justify-center gap-1" role="group" aria-label="Pilih slide testimoni">
-      {reviews.map((rev, idx) => (
-        <button
-          type="button"
-          data-review-dot={idx}
-          aria-label={`Ulasan ${idx + 1}: ${rev.name}`}
-          class="review-dot-btn p-1.5"
-        >
-          <span class={`review-dot-pill block h-2 rounded-full transition-all ${idx === 0 ? 'w-7 bg-[#4A0E1B]' : 'w-2 bg-[#E3C6CE]'}`}></span>
-        </button>
-      ))}
+    <!-- Bottom Slide Arrows -->
+    <div class="mt-7 flex items-center justify-center gap-3">
+      <button
+        type="button"
+        id="review-prev-btn"
+        aria-label="Testimoni sebelumnya"
+        class="w-10 h-10 rounded-full bg-white/95 active:bg-[#4A0E1B] active:text-white active:border-[#4A0E1B] active:scale-95 text-[#4A0E1B] border border-[#EED5DC] flex items-center justify-center transition-all duration-150 shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="review-next-btn"
+        aria-label="Testimoni berikutnya"
+        class="w-10 h-10 rounded-full bg-white/95 active:bg-[#4A0E1B] active:text-white active:border-[#4A0E1B] active:scale-95 text-[#4A0E1B] border border-[#EED5DC] flex items-center justify-center transition-all duration-150 shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </div>
 
   </div>

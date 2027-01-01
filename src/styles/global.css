@@ -65,7 +65,6 @@ body > *, main, main > * {
   width: 100%;
   height: 36px;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(74, 14, 27, 0.08));
 }
 
 @media (min-width: 768px) {
@@ -94,19 +93,6 @@ body > *, main, main > * {
   background-size: 64px 64px;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 /* Luxury scroll progress hairline along top of viewport */
 .scroll-progress-bar {
   position: fixed;
@@ -121,14 +107,13 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Smooth glossy micro-interactions & GPU hints */
+/* Smooth glossy micro-interactions */
 .editorial-float {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
-  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .editorial-float {
-  transform: translateY(-12px) rotate(-2.5deg) scale(1.045);
+  transform: translateY(-10px) rotate(-2deg) scale(1.04);
 }
 
 /* Soft sheen sweep on primary dark pills */
@@ -162,23 +147,34 @@ html.lenis body {
 
 @keyframes orbitalShadowBreath {
   0%, 100% {
-    transform: translateX(-50%) scaleX(1) scaleY(1);
-    opacity: 0.36;
+    transform: translate3d(-50%, 0, 0) scaleX(1) scaleY(1);
+    opacity: 0.42;
   }
   50% {
-    transform: translateX(-50%) scaleX(0.88) scaleY(0.84);
-    opacity: 0.22;
+    transform: translate3d(-50%, 0, 0) scaleX(0.88) scaleY(0.84);
+    opacity: 0.24;
   }
 }
 
 .orbital-product-float {
   animation: orbitalFloat 4.2s ease-in-out infinite;
-  will-change: transform;
+  animation-play-state: paused;
 }
 
 .orbital-shadow-breath {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0.36;
   animation: orbitalShadowBreath 4.2s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation-play-state: paused;
+}
+
+.is-inview .orbital-product-float,
+.is-inview .orbital-shadow-breath {
+  animation-play-state: running;
+}
+
+.orbital-shadow-grad {
+  background: radial-gradient(ellipse at center, rgba(74, 14, 27, 0.34) 0%, rgba(74, 14, 27, 0.12) 45%, transparent 72%);
 }
 
 /* Orbital preview item subtle hover affordance */
@@ -202,17 +198,16 @@ html.lenis body {
 
 .idle-float {
   animation: softFloat 5.2s ease-in-out infinite;
-  will-change: transform;
+  animation-play-state: paused;
+}
+
+.is-inview .idle-float {
+  animation-play-state: running;
 }
 
 .idle-float-slow {
   animation: softFloat 6.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Clip-path curtain base */
-[data-curtain] {
-  will-change: clip-path, transform;
+  animation-play-state: paused;
 }
 
 /* Spotlight masked title reveal */
@@ -221,29 +216,21 @@ html.lenis body {
   display: block;
 }
 
-/* Polaroid subtle glass sheen on hover */
-.polaroid-card {
-  will-change: transform, box-shadow;
-}
-
 /* Scroll reveal animation (fallback/complement for GSAP) */
 .reveal-up {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.motion-ready .reveal-up:not(.is-visible) {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(16px);
 }
 
-.product-drop {
-  filter: drop-shadow(0 22px 26px rgba(74, 14, 27, 0.14));
-}
-
+.product-drop,
 .product-drop-sm {
-  filter: drop-shadow(0 12px 16px rgba(74, 14, 27, 0.12));
+  /* Intentionally zero CSS filter drop-shadow to keep scroll 60/120fps */
 }
 
 /* Filter tab typography */
